@@ -1,0 +1,41 @@
+
+import os
+from telegram import Update
+from telegram.ext import (
+    ApplicationBuilder,
+    CommandHandler,
+    MessageHandler,
+    ContextTypes,
+    filters
+)
+
+TOKEN = os.getenv("BOT_TOKEN")
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "Assalomu alaykum! 👋\n"
+        "PUBG Mobile akkaunt savdo xizmatiga xush kelibsiz!\n\n"
+        "Qaysi akkauntni xarid qilmoqchisiz? "
+        "Akkaunt rasmini yuboring, narxini kelishib olamiz. 🔥"
+    )
+
+async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    msg = update.message
+
+    if msg.photo:
+        await msg.reply_text(
+            "Akkaunt rasmini qabul qildik! ✅\n"
+            "Narxini kelishib olamiz."
+        )
+    else:
+        await msg.reply_text(
+            "Xabaringiz uchun rahmat! 😊\n"
+            "Qaysi PUBG akkauntini olmoqchisiz? "
+            "Rasmini yuboring, narxini kelishamiz."
+        )
+
+app = ApplicationBuilder().token(TOKEN).build()
+app.add_handler(CommandHandler("start", start))
+app.add_handler(MessageHandler(filters.ALL & ~filters.COMMAND, reply))
+
+app.run_polling()
